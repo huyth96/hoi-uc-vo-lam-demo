@@ -1,1 +1,1 @@
-window.HUVL_URL = "";
+window.HUVL_URL = "https://wine-rounds-kelkoo-draws.trycloudflare.com";
