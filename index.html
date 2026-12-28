@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092729">
+<meta name="referrer" content="no-referrer">
+<title>Hồi Ức Võ Lâm · Bản demo</title>
+<link rel="icon" href="bieu-tuong.svg" type="image/svg+xml">
+<link rel="preload" href="logo-800.webp" as="image">
+<style>
+:root{color-scheme:dark;--h:100vh;--gold:#f3d597;--light:#fff1d0;--space:clamp(22px,5vw,106px);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--light);background:#082529}
+@supports(height:100svh){:root{--h:100svh}}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{min-height:var(--h);display:flex;flex-direction:column;isolation:isolate}
+.backdrop{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:linear-gradient(#0c3035,#4a7776 42%,#c4b892 76%,#173c3d)}
+.panorama,.shade,.paper{position:absolute;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(90deg,#021a20b8,#0a3439a6 25%,#183e3e42 50%,transparent 70%),linear-gradient(0deg,#061a1ef2 0%,#01191d80 13%,transparent 42%,transparent 87%,#061f244a)}
+.paper{mix-blend-mode:soft-light;opacity:.27}
+main{flex:1;display:flex;align-items:center;padding:clamp(18px,4svh,64px) 0 0}
+.entry{width:56%;margin-left:max(0px,calc(50% - 1130px));display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{width:min(41vw,calc(var(--h)*.68),665px);line-height:0}
+h1 img{width:100%;height:auto;filter:drop-shadow(0 14px 18px #051c22b0) drop-shadow(0 1px 3px #142e23ba)}
+a{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:inherit;text-decoration:none;font-weight:500;cursor:pointer;transition:color .17s ease,filter .17s ease,transform .17s ease}
+a[href]:hover{color:#ffda84}
+a[aria-disabled=true]{cursor:default}
+a:focus-visible{outline:2px solid #fff6c8;outline-offset:5px;border-radius:5px}
+.icon{width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#play{position:relative;width:clamp(265px,24vw,345px);aspect-ratio:4.6;margin:clamp(12px,2.5svh,32px) 0 7px;color:#261c10;font:700 clamp(25px,2.25vw,35px)/1.1 "Times New Roman",serif;letter-spacing:.03em;text-shadow:0 1px 0 #fff0ae;filter:drop-shadow(0 5px 12px #0015189e)}
+#play .plaque{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#play[href]:hover{color:#291603;transform:translateY(-2px);filter:drop-shadow(0 4px 18px #daa85480) brightness(1.1)}
+#play[href]:active{transform:translateY(1px)}
+#play[aria-disabled=true]{font-size:clamp(19px,1.6vw,24px);letter-spacing:0;filter:drop-shadow(0 4px 18px #092426a8) saturate(.52)}
+.links{display:flex;align-items:center;gap:22px;position:relative;font-size:17px;white-space:nowrap;text-shadow:0 1px 5px #001715,0 0 10px #001715}
+.links:before{content:"";position:absolute;inset:-7px -35px;z-index:-1;background:radial-gradient(ellipse,#021c20bb,transparent 71%)}
+.links a{min-height:50px}
+.links a[aria-disabled=true],#admin[aria-disabled=true]{opacity:.72}
+.links i{display:inline-block;width:6px;height:6px;border:1px solid #eac682b5;transform:rotate(45deg)}
+footer{margin:0 var(--space);padding:max(15px,2svh) 0 max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:22px;color:#d3ded8;font-size:14px;border-top:1px solid #e0c18559;text-shadow:0 2px 5px #06181a}
+footer p{display:flex;gap:11px;align-items:center}
+footer .icon{width:18px;height:18px;stroke:#bdc9c2}
+footer p .icon{stroke:var(--gold)}
+#admin{min-height:38px;white-space:nowrap}
+@media(min-aspect-ratio:5/2){
+ .panorama{inset:0 0 auto auto;width:auto;height:135%;top:-17%}
+ .shade{background:linear-gradient(90deg,#092629,#103134cc 41%,transparent 70%),linear-gradient(0deg,#021719,transparent 26%)}
+}
+@media(max-aspect-ratio:6/5){
+ .entry{width:61%}h1{width:50vw}
+}
+@media(max-aspect-ratio:1/1){
+ .panorama{inset:auto 0 0 auto;height:auto;width:max(120vw,110svh);mask-image:linear-gradient(transparent,#000 28%);-webkit-mask-image:linear-gradient(transparent,#000 28%)}
+ .shade{background:linear-gradient(0deg,#03191de8,#051e2355 16%,transparent 38%,#06212696 55%,#062326bf 86%),linear-gradient(90deg,#09282b52,transparent 72%)}
+ .links:before{background:radial-gradient(ellipse,#021c20df 28%,transparent 72%)}
+ main{align-items:start;padding-top:clamp(32px,7svh,80px)}
+ .entry{width:100%;margin:0}
+ h1{width:min(72vw,43svh,460px)}
+ #play{margin-top:8px}
+ footer{font-size:13px}
+}
+@media(max-width:600px){
+ :root{--space:20px}
+ h1{width:min(80vw,43svh)}
+ .panorama{width:max(140vw,108svh);right:-4vw}
+ .links{font-size:16px;gap:16px}
+ footer{gap:12px;font-size:13px;padding-top:12px}
+ footer p{max-width:230px;gap:8px}
+ footer .icon{width:16px;height:16px}
+ #admin{gap:6px}
+}
+@media(max-height:620px) and (orientation:landscape){
+ :root{--space:22px}
+ main{padding-top:4px}.entry{width:52%}
+ h1{width:min(34vw,61svh)}
+ #play{margin:5px 0 0;width:225px;font-size:22px}
+ #play[aria-disabled=true]{font-size:17px}
+ .links{font-size:14px;gap:15px}.links a{min-height:36px}.links .icon{width:17px}
+ footer{font-size:12px;padding-block:4px;gap:12px}footer .icon{width:16px}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+<svg class="panorama" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2=".22" y2="1">
+      <stop stop-color="#1d4e56"/><stop offset=".24" stop-color="#8ca99a"/><stop offset=".48" stop-color="#fae0aa"/><stop offset=".73" stop-color="#9db4a3"/><stop offset="1" stop-color="#416d6c"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffedb8"/><stop offset=".35" stop-color="#ffd99e" stop-opacity=".63"/><stop offset="1" stop-color="#ffdead" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff9d5"/><stop offset="1" stop-color="#ffe5a3"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1=".08" x2=".85" y2=".65">
+      <stop stop-color="#1c4145"/><stop offset=".36" stop-color="#386366"/><stop offset="1" stop-color="#88a498"/>
+    </linearGradient>
+    <linearGradient id="cliff" x2=".1" y2="1">
+      <stop stop-color="#284948"/><stop offset=".2" stop-color="#173737"/><stop offset=".78" stop-color="#0b2427"/>
+    </linearGradient>
+    <linearGradient id="veil" x2="0" y2="1">
+      <stop stop-color="#e7e7c7" stop-opacity="0"/><stop offset=".51" stop-color="#fdf0c7" stop-opacity=".88"/><stop offset="1" stop-color="#c6d7c1" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="mist" x="-5%" width="110%" y="-80%" height="260%"><feGaussianBlur stdDeviation="15 7"/></filter>
+    <filter id="brush" x="-10%" width="120%" y="-10%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06 .025" numOctaves="3" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch" seed="5"/></filter>
+    <path id="bird" d="M-18-3Q-7-7 0 0Q4-9 16-9Q5-6 1 4Q-4-3-18-3Z"/>
+    <g id="peakA">
+      <g filter="url(#brush)">
+        <path d="M-209 480l62-128 8-60 24-37 6-70 16-43 10-65 13-9 6-28 20-4 11-28 21-4 25 5 15 25 11 46 16 26 9 82 18 11 10 42 10 3 16 54 33 51 36 17 72 111Z" fill="currentColor"/>
+        <path fill="#fff1c7" opacity=".26" d="M-35 10l13 26-12 19-26 90 15-60 4-33-40 74 13-51 5-32 17-3Zm-67 142l19-40-8 54 3 21-20 65-30 71 23-80 7-62Z"/>
+        <path fill="#0f4149" opacity=".28" d="M-6 10l10 70-7 81-7-83ZM31 62l20 72 7 84 37 112-31-60-32-116 8 79-19-54 4-86ZM-47 127l-20 127-52 91 33-85-5-33Z"/>
+        <path stroke="#032c37" opacity=".24" stroke-width="2" d="m-15 27-20 90-42 133M-59 71l-12 51 1 55M15 30l-4 140 29 96M53 142l-2 60 10 38M-6 164l-19 129" fill="none"/>
+      </g>
+    </g>
+    <g id="branch">
+      <path fill="currentColor" d="M-27 4q8-8 20-7l6-4 17-2 16 6-12 2L8 2l-9 1-11-2Z"/>
+      <g stroke="currentColor" stroke-linecap="round">
+        <path d="M-29-1l9-3 4 1 12-6 13-2 7 1 6 4 8 2M-30 1l17-5 6 2 3-3 5 2 4-5 3 4 18-2" fill="none" stroke-width="3"/>
+        <path d="M-26 0l-4-5m8 2-6-6m8 5-1-7m6 6-4-7m8 7-1-7m5 6-2-6m4 3-1-4m7 4v-7m1 9 7-9m-1 8 5-8m2 8 4-5m-2 6 7-4m-3 6 7-2m0 4 7-4"/>
+      </g>
+    </g>
+    <g id="pine">
+      <path fill="currentColor" d="M-6 0 Q-6-16 3-29L-5-42 -4-49 3-61 4-76 8-88 9-64 1-48 2-43 12-30 3-14 4 0Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.6">
+        <path d="M2-20l-13-6-5-12-13-2M9-29l18-4 12-18 M1-46l12-5 14-14M-1-43l-16-4-4-18M4-63l-9-2-8-10"/>
+      </g>
+      <use href="#branch" transform="translate(5 -87) scale(.71)"/>
+      <use href="#branch" transform="translate(-16 -74) scale(.77 .76)"/>
+      <use href="#branch" transform="translate(-24 -63) scale(.76)"/>
+      <use href="#branch" transform="translate(29 -64) scale(.74)"/>
+      <use href="#branch" transform="translate(40 -50) scale(.85)"/>
+      <use href="#branch" transform="translate(-31 -41) scale(.9)"/>
+    </g>
+    <g id="pagoda">
+      <path d="M-29 2v-119h8v-36H18v36h9V2Z" fill="#17363a"/>
+      <path id="roof" fill="#17363a" d="M-52-12Q-40 2-19-7L0-17 19-7Q40 2 52-12Q49-1 40 1L25 4H-25L-40 1Q-49-1-52-12Z"/>
+      <g id="storey">
+        <rect x="-29" y="-24" width="58" height="24" fill="#18373b"/>
+        <path d="M-22-5v-12m9 12v-12m9 12v-12M5-5v-12M14-5v-12M23-5v-12" stroke="#eec38a" stroke-width="4"/>
+        <use href="#roof" y="-23"/>
+      </g>
+      <use href="#storey" y="-24"/>
+      <use href="#storey" transform="translate(0 -47) scale(.9 1)"/>
+      <use href="#storey" transform="translate(0 -70) scale(.81 1)"/>
+      <use href="#storey" transform="translate(0 -93) scale(.72 1)"/>
+      <use href="#storey" transform="translate(0 -116) scale(.64 1)"/>
+      <path d="M-28-143Q-5-146 0-171Q5-146 28-143Z" fill="#17363a"/>
+      <path d="M0-141v-43" stroke="#17363a" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v960H0Z"/>
+  <circle cx="1065" cy="298" r="485" fill="url(#glow)"/>
+  <circle cx="1065" cy="298" r="98" fill="url(#sun)"/>
+  <g stroke="#fff4cf" fill="none" stroke-linecap="round" opacity=".32">
+    <path stroke-width="9" d="M650 293q230-11 368 7m106 22 392-18M1132 191l262-26"/>
+    <path stroke-width="3" d="M644 286l390 9m55-2 322-15m-249-27 307-30M944 343l279-6"/>
+  </g>
+  <g fill="#34494a">
+    <use href="#bird" transform="translate(1052 263) rotate(9) scale(.65)"/>
+    <use href="#bird" transform="translate(1006 287) rotate(-5) scale(.46)"/>
+    <use href="#bird" transform="translate(1072 326) rotate(-8) scale(.57)"/>
+    <use href="#bird" transform="translate(931 307) rotate(6) scale(.32)"/>
+    <use href="#bird" transform="translate(1108 247) rotate(8) scale(.44)"/>
+    <use href="#bird" transform="translate(1138 221) rotate(14) scale(.3)"/>
+  </g>
+  <g color="#98a694" opacity=".65">
+    <use href="#peakA" transform="translate(831 278) scale(.85 1.3)"/>
+    <use href="#peakA" transform="translate(964 374) scale(.54 .75)"/>
+    <use href="#peakA" transform="translate(1054 421) scale(.58 .98)"/>
+    <use href="#peakA" transform="translate(1150 368) scale(.95 1.3)"/>
+    <use href="#peakA" transform="translate(1270 200) scale(-1.1 1.1)"/>
+    <use href="#peakA" transform="translate(1424 273) scale(1.3 1.5)"/>
+  </g>
+  <path d="M0 253h1600v340H0z" fill="url(#veil)"/>
+  <g color="#618787">
+    <use href="#peakA" transform="translate(379 303) scale(1.8 1.4)"/>
+    <use href="#peakA" transform="translate(752 174) scale(1.3 1.55)"/>
+    <use href="#peakA" transform="translate(902 382) scale(-.52 1.2)"/>
+    <use href="#peakA" transform="translate(1007 461) scale(.63 .87)"/>
+    <use href="#peakA" transform="translate(1212 315) scale(.65 1.25)"/>
+    <use href="#peakA" transform="translate(1331 230) scale(1.25 1.35)"/>
+    <use href="#peakA" transform="translate(1485 110) scale(-1.3 1.45)"/>
+  </g>
+  <g filter="url(#mist)" fill="#f4eacf" opacity=".56">
+    <path d="M350 349Q751 332 838 376T1171 387Q985 453 814 410Z"/>
+    <path d="M881 523Q1108 462 1239 458T1600 318V424Q1228 484 881 523Z"/>
+  </g>
+  <path d="M0 393h1600v284H0z" fill="url(#veil)" opacity=".86"/>
+  <g color="#284e53">
+    <use href="#peakA" transform="translate(82 174) scale(2.3 1.7)"/>
+    <use href="#peakA" transform="translate(589 337) scale(1.5 1.45)"/>
+    <use href="#peakA" transform="translate(755 467) scale(-.93 .91)"/>
+    <use href="#peakA" transform="translate(1558 248) scale(1.74 1.29)"/>
+    <use href="#peakA" transform="translate(1334 392) scale(-1.22 .98)"/>
+    <use href="#pine" transform="translate(642 362) scale(.4)"/>
+    <use href="#pine" transform="translate(748 477) scale(.27)"/>
+    <use href="#pine" transform="translate(716 497) scale(.39)"/>
+  </g>
+  <g>
+    <path fill="url(#peak)" filter="url(#brush)" d="M680 780l43-146 52-23 18-57 20-9 5-23 36-12 46 8 10 36-16 24 23 35 12 43 42 79 28 45z"/>
+    <path d="M854 518l29 29-22 27 12 24-34 51-11 48 4-78-29-37 36 20-12-43Z" fill="#05272f" opacity=".4"/>
+    <path d="M887 518l8 30-28 37 16 1 10 46 4-35-11-24 17-17-7-35Z" fill="#f8cd91" opacity=".5"/>
+    <use href="#pagoda" transform="translate(854 516) scale(.83)"/>
+    <use href="#pagoda" transform="translate(803 546) scale(.42)"/>
+    <use href="#pine" transform="translate(906 550) scale(.39)" color="#234347"/>
+    <use href="#pine" transform="translate(826 544) scale(.5)" color="#17383a"/>
+    <use href="#pine" transform="translate(779 592) scale(.57)" color="#18363a"/>
+    <use href="#pine" transform="translate(918 638) scale(.62)" color="#2e5052"/>
+  </g>
+  <path d="M0 470h1600v385H0Z" fill="url(#veil)"/>
+  <path fill="#e2e3bf" opacity=".74" filter="url(#mist)" d="M531 536Q730 519 853 560T1178 559Q860 633 742 608T531 536M550 666Q912 749 1168 598Q886 787 550 666Z"/>
+  <g fill="url(#cliff)">
+    <path d="M0 439l99 22 97 171 63 9 88-37 76 47 90-34 72 37 69-10 102 68 64 16 37 43 113 34 75 13 148 152H0Z"/>
+    <path d="M1600 330l-66 81-24 84-76 63-73 10-58 24-90 5-43 13-27 14-36 8-14 15 59 11 36 32 14 54-3 54-34 27-38 32-73 62-30 41h576Z" filter="url(#brush)"/>
+  </g>
+  <path fill="#081f22" d="M1067 960l77-89 105-72-33-114 44 23 60 91-12-61-50-64 177-69 77-68 88-120v543Z"/>
+  <path fill="#cfb277" opacity=".56" d="M1092 648l21-20 57-15 31-18 55-1 67-9-82 19-58 5-46 19 7 9Zm62 14 54 19 10 50-18-34Z"/>
+  <g fill="none" stroke="#869880" opacity=".52" stroke-width="2">
+    <path d="M1170 650l62-24 41 13 93-39m-166 124 21 20 30 43m52-77 38 57 4 77M1468 622l39 14 52-19"/>
+    <path stroke-width="5" d="M1214 665l49 56 6 32m102-136-57 28 113-68"/>
+  </g>
+  <g color="#102e2f">
+    <use href="#pine" transform="translate(1401 575) scale(1.2)"/>
+    <use href="#pine" transform="translate(1514 501) scale(1.84)"/>
+    <use href="#pine" transform="translate(1441 538) scale(.93)"/>
+    <use href="#pine" transform="translate(786 751) scale(1.12)"/>
+    <use href="#pine" transform="translate(730 723) scale(1.2)"/>
+    <use href="#pine" transform="translate(700 669) scale(.68)"/>
+    <use href="#pine" transform="translate(398 677) scale(1.06)"/>
+    <use href="#pine" transform="translate(1315 590) scale(.67)"/>
+  </g>
+  <!-- Kiếm khách đứng trên vách núi. -->
+  <g transform="translate(1203 603) scale(1.18)" fill="#091f25">
+    <path d="M-18-40L-27 3l-7 5 18-2 3-18 7-10 9-8L14-13 18 0h17l-8-5-7-28-20-37Z"/>
+    <path d="M-20-95l23-5 18 17 18 27-19 3 4 14q20 23 51 20l-21 7 19 2q-24 12-52-7l-5 8L4-26l-9-7-29 15 10-24-17 1 12-31Z"/>
+    <path d="M-19-101l-2-18 14-11 19 11-4 14-8 10-11 5Z"/>
+    <path d="M-54-111q14-4 35-13l12-9 19 4 22 8 7 1-15 5-43 2Z"/>
+    <path d="M3-116q13 6 18 14t30 4q-18 11-28 6l-12-9 4 10-16-13Z"/>
+    <path d="M-37-60l100-30 2 3-97 34Z"/>
+    <path d="M-31-58l4 4-53 32-13 3Z"/>
+    <path d="M-20-97L-37-65l4 4 6-8 12-31Z" fill="#ffcd89"/>
+    <path d="M-17-97l19 5 6-8q17 15 36 8t37 0q-26-4-34 5t-34 1l8 7-12-2Z" fill="#ae3521"/>
+    <path d="M-8-100Q22-83 42-95t53 9Q72-98 49-89T-8-100Z" fill="#d76b3b"/>
+    <path d="M-19-90l9 26-8 29 4-20-9 2 9-8Z" fill="#35494b"/>
+  </g>
+  <g color="#092327">
+    <path d="M1617-30l-58 107-80 56-76 16-87-46-45 3 44-9 53 21 5-35 12 43 45 7 49-18 65-57 39-88ZM1602 85l-85 43-60 86-41 21-67-3 61-6 30-17 21-56 12-43Z" fill="currentColor"/>
+    <use href="#branch" transform="translate(1558 45) scale(4.3 4.5)"/>
+    <use href="#branch" transform="translate(1475 94) scale(3.4 4.8)"/>
+    <use href="#branch" transform="translate(1354 92) scale(2.2 3.5)"/>
+    <use href="#branch" transform="translate(1291 104) scale(2.7 1.9)"/>
+    <use href="#branch" transform="translate(1430 138) scale(2.9 2.6)"/>
+    <use href="#branch" transform="translate(1559 191) scale(4.2 4.6)"/>
+    <use href="#branch" transform="translate(1384 234) scale(2.2 2.6)"/>
+    <use href="#branch" transform="translate(1337 223) scale(1.6 1.4)"/>
+    <use href="#pine" transform="translate(130 633) scale(-2.9 3.3)"/>
+    <use href="#pine" transform="translate(1322 855) scale(-1.63 1.7)"/>
+  </g>
+  <g id="sparks" fill="#e0c178"></g>
+</svg>
+<div class="shade"></div>
+<svg class="paper" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" filter="url(#texture)"/></svg>
+</div>
+<main>
+  <div class="entry">
+    <h1><img src="logo-800.webp" width="800" height="620" alt="Hồi Ức Võ Lâm" fetchpriority="high"></h1>
+    <a id="play" aria-disabled="true">
+      <svg viewBox="0 0 345 75" class="plaque" aria-hidden="true">
+        <defs>
+          <linearGradient id="metal" x2="0" y2="1">
+            <stop stop-color="#ffeda8"/><stop offset=".36" stop-color="#ffde8f"/><stop offset=".87" stop-color="#de9e4a"/><stop offset="1" stop-color="#b5762c"/>
+          </linearGradient>
+          <path id="frame" d="M32 3H313Q315 17 327 17L342 37 327 57Q315 57 313 71H32Q30 57 18 57L3 37 18 17Q30 17 32 3Z"/>
+          <g id="inlay">
+            <path d="M19 37l10-10v20Z M37 24l5 13-5 13-5-13Zm7 13 9-2 6 2-6 2Z"/>
+          </g>
+        </defs>
+        <use href="#frame" fill="#2a2516" stroke="#ffdf8b" stroke-width="1.5"/>
+        <use href="#frame" transform="translate(5.2 4) scale(.97 .89)" fill="url(#metal)" stroke="#ffe69e" stroke-width="1.6"/>
+        <use href="#frame" transform="translate(9 7) scale(.948 .81)" fill="none" stroke="#9d6129"/>
+        <g fill="#784318"><use href="#inlay"/><use href="#inlay" transform="translate(345) scale(-1 1)"/></g>
+      </svg>
+      <span id="label">Chưa mở máy chủ</span>
+    </a>
+    <nav class="links" aria-label="Tài khoản và quà tặng">
+      <a id="register" aria-disabled="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-13v6m-3-3h6"/></svg>Đăng ký</a>
+      <i aria-hidden="true"></i>
+      <a id="gift" aria-disabled="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C1 8 5-4 12 8c7-12 11 0 0 0Z"/></svg>Nhận quà</a>
+    </nav>
+  </div>
+</main>
+<footer>
+  <p>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+    Bản demo chỉ hoạt động khi máy chủ được bật.
+  </p>
+  <a id="admin" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.8 11 2.2 2.2 4.2-4.5"/></svg>Quản trị</a>
+</footer>
+<script src="dia-chi.js"></script>
+<script>
+'use strict';
+(() => {
+  const address=window.HUVL_URL;
+  if(typeof address==='string'&&address){
+    try{
+      const url=new URL(address);
+      if(url.protocol==='https:'&&url.origin===address){
+        for(const [id,path] of Object.entries({play:'/',register:'/dang-ky/',gift:'/doi-ma/',admin:'/admin/'})){
+          const link=document.getElementById(id);
+          link.href=url.origin+path;
+          link.removeAttribute('aria-disabled');
+        }
+        document.getElementById('label').textContent='Vào game';
+      }
+    }catch{ /* Máy chủ chưa được cấu hình. */ }
+  }
+  const sparks=document.getElementById('sparks');
+  let seed=399;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let i=0;i<88;i++){
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    const x=rand()*1600,y=rand()*950;
+    dot.setAttribute('cx',x);
+    dot.setAttribute('cy',y);
+    dot.setAttribute('rx',.7+rand()*2.9);
+    dot.setAttribute('ry',.7+rand());
+    dot.setAttribute('opacity',.36+rand()*.56);
+    dot.setAttribute('transform','rotate(-32 '+x+' '+y+')');
+    sparks.append(dot);
+  }
+})();
+</script>
+</body>
+</html>

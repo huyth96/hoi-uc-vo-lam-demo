@@ -1,0 +1,1 @@
+window.HUVL_URL = "";
