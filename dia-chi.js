@@ -1,1 +1,1 @@
-window.HUVL_URL = "https://particular-live-edges-cuisine.trycloudflare.com";
+window.HUVL_URL = "https://britney-sister-imagine-korean.trycloudflare.com";
