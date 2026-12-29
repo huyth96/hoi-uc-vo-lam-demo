@@ -3,371 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#092729">
+<meta name="theme-color" content="#081f25">
 <meta name="referrer" content="no-referrer">
-<title>Hồi Ức Võ Lâm · Bản demo</title>
+<meta name="description" content="Hồi Ức Võ Lâm H5. Chọn môn phái, lập nhân vật và cùng bằng hữu hành tẩu giang hồ ngay trên trình duyệt.">
+<title>Hồi Ức Võ Lâm · Trang chủ</title>
 <link rel="icon" href="nu-hiep.webp" type="image/webp">
 <link rel="preload" href="logo-800.webp" as="image">
+<script src="dia-chi.js?v=29f3ef35bd58"></script>
 <style>
-:root{color-scheme:dark;--h:100vh;--gold:#f3d597;--light:#fff1d0;--space:clamp(22px,5vw,106px);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--light);background:#082529}
-@supports(height:100svh){:root{--h:100svh}}
+:root{color-scheme:dark;--ink:#071c22;--gold:#ecca88;--warm:#ffebbd;--pale:#fff3d7;--line:#d2aa6561;--side:clamp(24px,5vw,104px);--head:84px;--foot:70px;--height:100vh;--serif:"Times New Roman",serif;font:16px/1.45 "Segoe UI",Arial,sans-serif;background:var(--ink);color:var(--pale)}
+@supports(height:100svh){:root{--height:100svh}}
 *{box-sizing:border-box}
-body,h1,p{margin:0}
-body{min-height:var(--h);display:flex;flex-direction:column;isolation:isolate}
-.backdrop{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:linear-gradient(#0c3035,#4a7776 42%,#c4b892 76%,#173c3d)}
-.panorama,.shade,.paper{position:absolute;inset:0;width:100%;height:100%}
-.shade{background:linear-gradient(90deg,#021a20b8,#0a3439a6 25%,#183e3e42 50%,transparent 70%),linear-gradient(0deg,#061a1ef2 0%,#01191d80 13%,transparent 42%,transparent 87%,#061f244a)}
-.paper{mix-blend-mode:soft-light;opacity:.27}
-main{flex:1;display:flex;align-items:center;padding:clamp(18px,4svh,64px) 0 0}
-.entry{width:56%;margin-left:max(0px,calc(50% - 1130px));display:flex;flex-direction:column;align-items:center;text-align:center}
-h1{width:min(41vw,calc(var(--h)*.68),665px);line-height:0}
-h1 img{width:100%;height:auto;filter:drop-shadow(0 14px 18px #051c22b0) drop-shadow(0 1px 3px #142e23ba)}
-a{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:inherit;text-decoration:none;font-weight:500;cursor:pointer;transition:color .17s ease,filter .17s ease,transform .17s ease}
-a[href]:hover{color:#ffda84}
-a[aria-disabled=true]{cursor:default}
-a:focus-visible{outline:2px solid #fff6c8;outline-offset:5px;border-radius:5px}
-.icon{width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#play{position:relative;width:clamp(265px,24vw,345px);aspect-ratio:4.6;margin:clamp(12px,2.5svh,32px) 0 7px;color:#261c10;font:700 clamp(25px,2.25vw,35px)/1.1 "Times New Roman",serif;letter-spacing:.03em;text-shadow:0 1px 0 #fff0ae;filter:drop-shadow(0 5px 12px #0015189e)}
-#play .plaque{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#play[href]:hover{color:#291603;transform:translateY(-2px);filter:drop-shadow(0 4px 18px #daa85480) brightness(1.1)}
-#play[href]:active{transform:translateY(1px)}
-#play[aria-disabled=true]{font-size:clamp(19px,1.6vw,24px);letter-spacing:0;filter:drop-shadow(0 4px 18px #092426a8) saturate(.52)}
-.links{display:flex;align-items:center;gap:22px;position:relative;font-size:17px;white-space:nowrap;text-shadow:0 1px 5px #001715,0 0 10px #001715}
-.links:before{content:"";position:absolute;inset:-7px -35px;z-index:-1;background:radial-gradient(ellipse,#021c20bb,transparent 71%)}
-.links a{min-height:50px}
-.links a[aria-disabled=true],#admin[aria-disabled=true]{opacity:.72}
-.links i{display:inline-block;width:6px;height:6px;border:1px solid #eac682b5;transform:rotate(45deg)}
-footer{margin:0 var(--space);padding:max(15px,2svh) 0 max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:22px;color:#d3ded8;font-size:14px;border-top:1px solid #e0c18559;text-shadow:0 2px 5px #06181a}
-footer p{display:flex;gap:11px;align-items:center}
-footer .icon{width:18px;height:18px;stroke:#bdc9c2}
-footer p .icon{stroke:var(--gold)}
-#admin{min-height:38px;white-space:nowrap}
-@media(min-aspect-ratio:5/2){
- .panorama{inset:0 0 auto auto;width:auto;height:135%;top:-17%}
- .shade{background:linear-gradient(90deg,#092629,#103134cc 41%,transparent 70%),linear-gradient(0deg,#021719,transparent 26%)}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{isolation:isolate}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;padding:0;background:transparent}
+a{text-decoration:none;cursor:pointer;transition:color .2s,background-color .2s}
+a:hover,button:hover{color:#ffdb89}
+a:focus-visible,button:focus-visible{outline:2px solid #ffdf84;outline-offset:5px}
+a[aria-disabled=true]{opacity:.6;cursor:default}
+.icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+.mast{position:relative;z-index:5;background:linear-gradient(115deg,#04161ced,#102e34ea 54%,#051920f5);border-bottom:1px solid #c6a26775}
+.bar,footer{min-height:var(--head);width:min(100%,1820px);padding:0 var(--side);display:flex;align-items:center;justify-content:space-between;margin:auto;gap:24px}
+.brand,.topnav,.topnav a,.join,.sub a,footer a,footer button,.legal,.tools,.sigil,.class-pick,.tabs,.ask{display:flex;align-items:center;justify-content:center}
+.brand{gap:15px;font:700 clamp(21px,1.85vw,29px)/1.1 var(--serif);white-space:nowrap;color:#f9dda1;text-shadow:0 2px 5px #061013}
+.brand img{border-radius:50%;width:49px;height:49px;outline:1px solid #efd08d;outline-offset:2px;border:1px solid #f9d98470;box-shadow:0 0 0 5px #c8984926}
+.topnav{height:var(--head);gap:clamp(22px,3.3vw,60px)}
+.topnav a{position:relative;height:100%;color:#f3ebd8;font-weight:500;gap:7px;white-space:nowrap}
+.topnav .icon{width:15px;height:15px;opacity:.85}
+.topnav a:hover,.topnav [aria-current]{color:#ffdb8b}
+.topnav a:after{content:"";position:absolute;bottom:0;height:2px;width:calc(100% + 24px);background:linear-gradient(90deg,transparent,#e2b264,transparent);transform:scaleX(0);transition:transform .15s}
+.topnav a:hover:after,.topnav [aria-current]:after{transform:scaleX(1)}
+.topnav [aria-current]:before,.mark{content:"";width:8px;height:8px;background:#fbe2a0;transform:rotate(45deg);box-shadow:0 0 10px #ffb442;border:1px solid #a77939}
+.topnav [aria-current]:before{position:absolute;bottom:-5px}
+.join{gap:9px;background:linear-gradient(110deg,#402b1588,#a77a323d);box-shadow:inset 0 0 0 3px #0c2527,inset 0 0 0 4px #dcaf6333;color:#fee0a1;min-height:44px;padding-inline:21px;border:1px solid #bf995d;border-radius:4px;white-space:nowrap;font-weight:600}
+.join:hover{background-color:#79512877}
+.landscape,.shade,.sky,.sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.landscape{z-index:-2;background:linear-gradient(150deg,#072d37,#11505b 44%,#ad9972 67%,#17333c)}
+.sky{width:100%;height:100%;object-fit:cover;object-position:50% 41%;filter:saturate(.96) brightness(.95)}
+.sky:not([src]),.portrait:not([src]),.caption:not([src]),.mist:not([src]){display:none}
+.shade{background:linear-gradient(90deg,#041b22dc 0%,#072830c7 22%,#092c3366 43%,#1027270c 63%,#08202b1c 81%,#03171ed4),linear-gradient(0deg,#04161c 0%,#031921d9 11%,#08242948 35%,#092b3100 57%,#0a262b22 80%,#03151a8c 100%)}
+main{position:relative;isolation:isolate}
+.stage{position:relative;margin:auto;height:max(576px,calc(var(--height) - var(--head) - var(--foot) - 1px));max-width:1820px}
+.intro{position:absolute;left:2.2%;top:49%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;width:48%;z-index:2;text-align:center}
+h1{width:min(100%,calc(var(--height)*.615),760px);line-height:0}
+h1 img{width:100%;filter:drop-shadow(0 7px 6px #010e13af) drop-shadow(0 16px 22px #00131aba)}
+.sigil{color:#ffedc9;text-shadow:0 2px 7px #00171d,0 1px 10px #00171d;gap:18px;letter-spacing:.13em;font:600 clamp(15px,1.34vw,24px)/1.6 var(--serif);text-transform:uppercase;white-space:nowrap;margin:-1% auto 0}
+.sigil i{width:clamp(45px,6.2vw,95px);height:1px;position:relative;background:linear-gradient(90deg,transparent,#f6d08a)}
+.sigil i:after{content:"";position:absolute;width:7px;height:7px;background:#ffeab8;outline:1px solid #d7ac64;outline-offset:3px;transform:rotate(45deg);top:-3px;right:0}
+.sigil i:last-child{transform:rotate(180deg)}
+.cta{position:relative;display:grid;place-items:center;width:clamp(294px,27vw,414px);aspect-ratio:4.15;margin:clamp(16px,3svh,36px) auto 5px;isolation:isolate;filter:drop-shadow(0 8px 12px #041016b0);color:#fff6cc;font:700 clamp(26px,2.15vw,36px)/1 var(--serif);text-transform:uppercase;letter-spacing:.045em;text-shadow:0 2px 3px #5c110b,0 1px 1px #4a1403;transition:filter .22s,transform .22s}
+.cta svg{position:absolute;width:100%;height:100%;z-index:-1;inset:0}
+.cta[href]:hover{color:#ffffed;filter:brightness(1.17) drop-shadow(0 4px 18px #ffba6252);transform:translateY(-2px)}
+.cta[aria-disabled]{font-size:19px;filter:saturate(.4);opacity:.9}
+.sub{display:flex;align-items:center;justify-content:center;gap:17px;white-space:nowrap;font-size:16px;text-shadow:0 1px 5px #000}
+.sub a{min-height:42px;gap:9px}.sub .icon{color:#efcb81}
+.sub i{width:5px;height:5px;border:1px solid #ecc77d;transform:rotate(45deg)}
+.art{position:absolute;right:0;width:52%;height:100%;top:0;pointer-events:none}
+.frame{position:absolute;top:0;left:50%;transform:translateX(-50%);height:90%;width:100%}
+.aura{position:absolute;width:min(94%,71svh);aspect-ratio:1;left:48%;top:51%;transform:translate(-50%,-50%);border-radius:50%;color:#ffeda7;background:radial-gradient(circle,#ffe9ab8c,#ffeaa976 38%,#f5d7792b 57%,transparent 72%);opacity:.85}
+.aura svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 7px #f6b0548c)}
+.portrait{position:absolute;display:block;left:48%;bottom:-4%;height:101%;width:104%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(6px 15px 12px #04192273)}
+.art[data-school=quanzhen] .portrait{height:96%;bottom:0}
+.art[data-school=shaolin] .portrait{height:98%;bottom:0}
+.art[data-school=taohua] .portrait{height:99%;bottom:0}
+.caption{position:absolute;bottom:16%;left:49%;width:clamp(204px,18vw,293px);transform:translateX(-50%);filter:drop-shadow(0 4px 12px #06151a8f)}
+.mist{position:absolute;bottom:-21%;right:0;width:100%;height:58%;object-fit:fill;opacity:.21;mix-blend-mode:screen}
+.class-pick{position:absolute;bottom:clamp(14px,3.2svh,44px);right:1%;width:52%;gap:clamp(8px,1.25vw,24px);z-index:3}
+.tabs{gap:clamp(15px,2.15vw,37px)}
+.school{position:relative;display:block;width:clamp(52px,4.8vw,76px);aspect-ratio:1;border-radius:50%;border:2px solid #bd9962;box-shadow:0 3px 14px #00151e,inset 0 0 0 3px #14232a;background:#162a32;transition:transform .15s}
+.school span{position:absolute;inset:2px;overflow:hidden;border-radius:50%;background:radial-gradient(#9e7d4f,#472319);filter:saturate(.65) brightness(.85)}
+.school:nth-child(2) span{background:radial-gradient(#8695ad,#142f43)}.school:nth-child(3) span{background:radial-gradient(#ac723d,#462514)}.school:last-child span{background:radial-gradient(#bb8e7a,#5b2935)}
+.school img{position:absolute;height:auto;width:284%;top:-21%;left:-99%}
+.school:nth-child(2) img{width:323%;left:-130%;top:-19%}
+.school:nth-child(3) img{width:339%;left:-167%;top:-24%}
+.school:nth-child(4) img{width:265%;left:-71%;top:-17%}
+.school:is(:hover,[aria-pressed=true]) span{filter:none}
+.school:hover{transform:translateY(-3px)}
+.school[aria-pressed=true]{border-color:#ffeca8;box-shadow:0 0 24px #fac0598c,inset 0 0 0 2px #7d3b1d;outline:1px solid #ffe098;outline-offset:3px}
+.school[aria-pressed=true]:after{position:absolute;content:"";top:-11px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#ffe3a7;border:1px solid #ac7736}
+.step{display:grid;place-items:center;width:40px;height:46px;color:var(--gold)}.step .icon{width:27px;height:27px}.step:hover{color:#fff5c5}
+.off .art,.off .class-pick{display:none}.off .intro{left:50%;transform:translate(-50%,-50%);width:65%}
+footer{min-height:var(--foot);border-top:1px solid var(--line);font-size:14px;color:#b8cac6;padding-bottom:env(safe-area-inset-bottom)}
+.legal,.tools{gap:14px}.legal b{color:#e6cd9d;border:1px solid #bba071b0;border-radius:4px;font-size:17px;line-height:1;padding:5px 7px}
+.tools{gap:28px;white-space:nowrap}.tools>*{min-height:42px;gap:7px}.tools .icon{width:17px}.tools button{color:#eddbb5}
+.sparks{z-index:1}.sparks i{position:absolute;display:block;border-radius:50%;box-shadow:0 0 7px 2px #ffc35b54;background:#ffe1a0}
+dialog{color:#fbedd1;border:1px solid #c59b62;border-radius:4px;padding:30px;width:min(460px,90vw);background:linear-gradient(135deg,#13393c,#091d23);box-shadow:inset 0 0 0 5px #081e23,inset 0 0 0 6px var(--line)}
+dialog::backdrop{background:#04161cc9;backdrop-filter:blur(5px)}
+dialog h2{color:var(--warm);font:700 27px/1.2 var(--serif);margin-bottom:20px}dialog .close{position:absolute;right:14px;top:14px;font-size:25px;width:36px;height:36px}
+dialog p{margin-top:15px}dialog a{color:var(--gold);text-decoration:underline}
+
+
+@media(max-width:1080px){
+ :root{--head:72px;--side:3.5vw;--foot:62px}
+ .topnav{gap:22px;font-size:15px}.bar{gap:14px}.brand{gap:11px}.brand img{width:42px;height:42px}.join{padding-inline:14px}
+ .caption{bottom:16%}.art{width:53%}
 }
-@media(max-aspect-ratio:6/5){
- .entry{width:61%}h1{width:50vw}
+@media(max-width:930px){.topnav .current{display:none}.topnav{gap:17px}.legal{font-size:12px}.intro{left:1.5%}.tools{gap:15px}.sigil{letter-spacing:.09em}.join{font-size:14px}.brand{font-size:19px}.sub{font-size:14px}}
+@media(max-height:720px) and (orientation:landscape){
+ :root{--head:66px;--foot:56px}
+ .stage{height:max(468px,calc(var(--height) - 123px))}h1{width:min(100%,56svh)}.caption{bottom:17%;width:182px}.school{width:49px}.cta{width:min(300px,42vw);margin-top:16px}.class-pick{bottom:13px}.portrait{height:97%;bottom:0}
 }
-@media(max-aspect-ratio:1/1){
- .panorama{inset:auto 0 0 auto;height:auto;width:max(120vw,110svh);mask-image:linear-gradient(transparent,#000 28%);-webkit-mask-image:linear-gradient(transparent,#000 28%)}
- .shade{background:linear-gradient(0deg,#03191de8,#051e2355 16%,transparent 38%,#06212696 55%,#062326bf 86%),linear-gradient(90deg,#09282b52,transparent 72%)}
- .links:before{background:radial-gradient(ellipse,#021c20df 28%,transparent 72%)}
- main{align-items:start;padding-top:clamp(32px,7svh,80px)}
- .entry{width:100%;margin:0}
- h1{width:min(72vw,43svh,460px)}
- #play{margin-top:8px}
- footer{font-size:13px}
+@media(max-width:760px) and (orientation:landscape){.topnav{gap:15px;font-size:14px}.topnav .reward{display:none}.brand img{width:33px;height:33px}.brand{font-size:17px}.join{min-height:36px}.join .icon{display:none}.sub{gap:10px}.sigil i{width:26px}}
+@media(max-width:610px) and (orientation:landscape){.topnav .events{display:none}.topnav{margin-left:auto}.tools .icon{display:none}.sub a{font-size:13px;gap:5px}.sub .icon{display:none}.tabs{gap:12px}.school{width:40px}.class-pick{gap:1px}.sigil{font-size:13px}.cta{font-size:22px}.caption{width:138px;bottom:24%}}
+@media(max-height:560px) and (orientation:landscape){
+ :root{--head:52px;--foot:44px}.brand img{width:32px;height:32px}.stage{height:max(284px,calc(var(--height) - 97px))}
+ .cta{width:209px;font-size:19px;margin:6px 0 0}.sub a{min-height:34px;font-size:13px}
+ h1{width:min(94%,51svh)}.sigil{font-size:13px}.class-pick{bottom:9px}.school{width:39px}.caption{bottom:20%;width:136px}.legal{font-size:11px;gap:8px}.legal b{font-size:12px}.tools{font-size:12px}.join{min-height:36px}.step{height:36px;width:26px}
 }
-@media(max-width:600px){
- :root{--space:20px}
- h1{width:min(80vw,43svh)}
- .panorama{width:max(140vw,108svh);right:-4vw}
- .links{font-size:16px;gap:16px}
- footer{gap:12px;font-size:13px;padding-top:12px}
- footer p{max-width:230px;gap:8px}
- footer .icon{width:16px;height:16px}
- #admin{gap:6px}
+@media(orientation:portrait),(max-width:520px){
+ :root{--head:65px;--foot:74px;--side:5vw}
+ .bar{gap:8px}.brand{gap:10px;font-size:clamp(17px,4.7vw,25px)}.brand img{width:36px;height:36px}
+ .topnav{margin-left:auto;font-size:14px}.topnav a:not(#community),.bar .join{display:none}
+ #community{gap:6px;height:40px;padding:0 10px;color:#f4d49c;border-radius:3px;border:1px solid #d3b07875;background:#b6924b10}#community:after{display:none}#community svg{width:13px}
+ .stage{height:max(612px,calc(var(--height) - var(--head) - 1px));max-height:1080px}
+ .intro,.off .intro{inset:0;width:100%;transform:none;justify-content:flex-end;padding:0 0 max(24px,4svh);pointer-events:none}
+ .intro a{pointer-events:auto}
+ h1{position:absolute;top:1%;left:50%;transform:translateX(-50%);width:min(62vw,27svh,388px)}
+ .art{inset:0;width:100%}
+ .frame{height:50.5%;top:24%}
+ .portrait,.art[data-school] .portrait{left:50%;height:100%;bottom:0;max-width:100%}
+ .aura{width:min(98vw,57svh);left:50%;top:48%}
+ .caption{width:clamp(148px,22svh,235px);left:50%;bottom:28.7%}
+ .class-pick{right:0;width:100%;bottom:21%;gap:12px}
+ .tabs{gap:clamp(14px,4vw,26px)}
+ .school{width:clamp(44px,6svh,62px)}
+ .sigil{display:none}
+ .cta{margin:0 auto 3px;width:min(73vw,36svh,350px);font-size:clamp(22px,6vw,30px)}
+ .sub{font-size:15px;gap:18px}.sub a{min-height:36px;gap:7px}.sub .icon{height:17px;width:17px}
+ .sky{object-position:63% 40%}
+ .shade{background:linear-gradient(0deg,#06191f 0%,#07212af7 10%,#05272e99 27%,#07242b09 50%,#05191c05 63%,#05232a75 80%,#051c22c9 100%)}
+ .mist{height:44%;bottom:-8%;opacity:.32}
+ footer{justify-content:center;flex-direction:column-reverse;gap:0;padding:5px 16px max(14px,env(safe-area-inset-bottom))}
+ .tools{gap:32px;font-size:14px}.legal{gap:7px;font-size:11px}.legal b{font-size:12px;padding:4px}
+ .off .intro{justify-content:center}.off h1{position:static;transform:none;width:80vw;margin-bottom:12px}
 }
-@media(min-height:621px) and (max-height:745px) and (orientation:landscape){
- h1{width:min(41vw,62svh)}
-}
-@media(max-height:620px) and (orientation:landscape){
- :root{--space:22px}
- main{padding-top:4px}.entry{width:52%}
- h1{width:min(34vw,61svh)}
- #play{margin:5px 0 0;width:225px;font-size:22px}
- #play[aria-disabled=true]{font-size:17px}
- .links{font-size:14px;gap:15px}.links a{min-height:36px}.links .icon{width:17px}
- footer{font-size:12px;padding-block:4px;gap:12px}footer .icon{width:16px}
-}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(13px,env(safe-area-inset-top)) var(--space) 13px;background:linear-gradient(100deg,#041e22ed,#0d3236e6);border-bottom:1px solid #caa46287;box-shadow:0 2px 18px #00161933}
-.mast p{display:flex;align-items:center;gap:13px;font:700 clamp(19px,1.9vw,29px)/1.2 Georgia,"Times New Roman",serif;color:#ffe5ad;white-space:nowrap}
-.mast img{width:50px;height:50px;box-sizing:border-box;border-radius:50%;border:1.5px solid #ebca86;box-shadow:0 0 0 3px #062126,0 0 0 4px #edcf873f}
-#community{font-size:16px;font-weight:600;min-height:44px;padding:0 18px;color:#ffeac0;gap:10px;border-radius:8px;border:1px solid #d6bd837d;background:#e4cd9010}
-#community:hover{background:#fce2a222;border-color:var(--gold);color:#fff8dc}
-#community .go{width:14px;height:14px;margin-left:3px}
-@media(max-width:600px){
- .mast{gap:6px;padding-inline:16px;padding-block:max(10px,env(safe-area-inset-top)) 10px}
- .mast p{font-size:clamp(16px,4.8vw,22px);gap:10px}
- .mast img{width:39px;height:39px}
- #community{font-size:14px;padding:0 11px;gap:7px}
- #community .icon{width:18px;height:18px}#community .go,.mast .zalo{display:none}
- main{padding-top:clamp(17px,4svh,50px)}
-}
-@media(max-width:360px){.mast{padding-inline:11px}.mast p{gap:7px}.mast img{width:32px;height:32px}#community{padding:0 7px;font-size:13px;gap:5px}}
-@media(max-height:620px) and (orientation:landscape){
- .mast{padding-block:4px}.mast p{font-size:18px}.mast img{width:34px;height:34px}
- #community{min-height:36px;font-size:14px;padding-inline:12px}
- h1{width:min(34vw,50svh)}.links a{min-height:34px}
-}
-@media(max-height:390px) and (orientation:landscape){
- h1{width:min(29vw,44svh)}#play{width:190px;font-size:19px}
- footer{padding-block:0;font-size:11px}#admin{min-height:32px}
-}
+@media(max-width:360px){.bar{padding-inline:12px}.brand img{width:32px;height:32px}.class-pick{gap:4px}.topnav{font-size:13px}.step{width:34px}.sub{font-size:14px}}
+@media(orientation:portrait) and (min-width:620px){.caption{bottom:28%}.class-pick{bottom:19%}.intro{padding-bottom:3svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<div class="backdrop" aria-hidden="true">
-<svg class="panorama" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sky" x2=".22" y2="1">
-      <stop stop-color="#1d4e56"/><stop offset=".24" stop-color="#8ca99a"/><stop offset=".48" stop-color="#fae0aa"/><stop offset=".73" stop-color="#9db4a3"/><stop offset="1" stop-color="#416d6c"/>
-    </linearGradient>
-    <radialGradient id="glow">
-      <stop stop-color="#ffedb8"/><stop offset=".35" stop-color="#ffd99e" stop-opacity=".63"/><stop offset="1" stop-color="#ffdead" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sun" x2="0" y2="1">
-      <stop stop-color="#fff9d5"/><stop offset="1" stop-color="#ffe5a3"/>
-    </linearGradient>
-    <linearGradient id="peak" x1="0" y1=".08" x2=".85" y2=".65">
-      <stop stop-color="#1c4145"/><stop offset=".36" stop-color="#386366"/><stop offset="1" stop-color="#88a498"/>
-    </linearGradient>
-    <linearGradient id="cliff" x2=".1" y2="1">
-      <stop stop-color="#284948"/><stop offset=".2" stop-color="#173737"/><stop offset=".78" stop-color="#0b2427"/>
-    </linearGradient>
-    <linearGradient id="veil" x2="0" y2="1">
-      <stop stop-color="#e7e7c7" stop-opacity="0"/><stop offset=".51" stop-color="#fdf0c7" stop-opacity=".88"/><stop offset="1" stop-color="#c6d7c1" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="mist" x="-5%" width="110%" y="-80%" height="260%"><feGaussianBlur stdDeviation="15 7"/></filter>
-    <filter id="brush" x="-10%" width="120%" y="-10%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".06 .025" numOctaves="3" seed="4" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch" seed="5"/></filter>
-    <path id="bird" d="M-18-3Q-7-7 0 0Q4-9 16-9Q5-6 1 4Q-4-3-18-3Z"/>
-    <g id="peakA">
-      <g filter="url(#brush)">
-        <path d="M-209 480l62-128 8-60 24-37 6-70 16-43 10-65 13-9 6-28 20-4 11-28 21-4 25 5 15 25 11 46 16 26 9 82 18 11 10 42 10 3 16 54 33 51 36 17 72 111Z" fill="currentColor"/>
-        <path fill="#fff1c7" opacity=".26" d="M-35 10l13 26-12 19-26 90 15-60 4-33-40 74 13-51 5-32 17-3Zm-67 142l19-40-8 54 3 21-20 65-30 71 23-80 7-62Z"/>
-        <path fill="#0f4149" opacity=".28" d="M-6 10l10 70-7 81-7-83ZM31 62l20 72 7 84 37 112-31-60-32-116 8 79-19-54 4-86ZM-47 127l-20 127-52 91 33-85-5-33Z"/>
-        <path stroke="#032c37" opacity=".24" stroke-width="2" d="m-15 27-20 90-42 133M-59 71l-12 51 1 55M15 30l-4 140 29 96M53 142l-2 60 10 38M-6 164l-19 129" fill="none"/>
-      </g>
-    </g>
-    <g id="branch">
-      <path fill="currentColor" d="M-27 4q8-8 20-7l6-4 17-2 16 6-12 2L8 2l-9 1-11-2Z"/>
-      <g stroke="currentColor" stroke-linecap="round">
-        <path d="M-29-1l9-3 4 1 12-6 13-2 7 1 6 4 8 2M-30 1l17-5 6 2 3-3 5 2 4-5 3 4 18-2" fill="none" stroke-width="3"/>
-        <path d="M-26 0l-4-5m8 2-6-6m8 5-1-7m6 6-4-7m8 7-1-7m5 6-2-6m4 3-1-4m7 4v-7m1 9 7-9m-1 8 5-8m2 8 4-5m-2 6 7-4m-3 6 7-2m0 4 7-4"/>
-      </g>
-    </g>
-    <g id="pine">
-      <path fill="currentColor" d="M-6 0 Q-6-16 3-29L-5-42 -4-49 3-61 4-76 8-88 9-64 1-48 2-43 12-30 3-14 4 0Z"/>
-      <g fill="none" stroke="currentColor" stroke-width="2.6">
-        <path d="M2-20l-13-6-5-12-13-2M9-29l18-4 12-18 M1-46l12-5 14-14M-1-43l-16-4-4-18M4-63l-9-2-8-10"/>
-      </g>
-      <use href="#branch" transform="translate(5 -87) scale(.71)"/>
-      <use href="#branch" transform="translate(-16 -74) scale(.77 .76)"/>
-      <use href="#branch" transform="translate(-24 -63) scale(.76)"/>
-      <use href="#branch" transform="translate(29 -64) scale(.74)"/>
-      <use href="#branch" transform="translate(40 -50) scale(.85)"/>
-      <use href="#branch" transform="translate(-31 -41) scale(.9)"/>
-    </g>
-    <g id="pagoda">
-      <path d="M-29 2v-119h8v-36H18v36h9V2Z" fill="#17363a"/>
-      <path id="roof" fill="#17363a" d="M-52-12Q-40 2-19-7L0-17 19-7Q40 2 52-12Q49-1 40 1L25 4H-25L-40 1Q-49-1-52-12Z"/>
-      <g id="storey">
-        <rect x="-29" y="-24" width="58" height="24" fill="#18373b"/>
-        <path d="M-22-5v-12m9 12v-12m9 12v-12M5-5v-12M14-5v-12M23-5v-12" stroke="#eec38a" stroke-width="4"/>
-        <use href="#roof" y="-23"/>
-      </g>
-      <use href="#storey" y="-24"/>
-      <use href="#storey" transform="translate(0 -47) scale(.9 1)"/>
-      <use href="#storey" transform="translate(0 -70) scale(.81 1)"/>
-      <use href="#storey" transform="translate(0 -93) scale(.72 1)"/>
-      <use href="#storey" transform="translate(0 -116) scale(.64 1)"/>
-      <path d="M-28-143Q-5-146 0-171Q5-146 28-143Z" fill="#17363a"/>
-      <path d="M0-141v-43" stroke="#17363a" stroke-width="2"/>
-    </g>
-  </defs>
-  <path fill="url(#sky)" d="M0 0h1600v960H0Z"/>
-  <circle cx="1065" cy="298" r="485" fill="url(#glow)"/>
-  <circle cx="1065" cy="298" r="98" fill="url(#sun)"/>
-  <g stroke="#fff4cf" fill="none" stroke-linecap="round" opacity=".32">
-    <path stroke-width="9" d="M650 293q230-11 368 7m106 22 392-18M1132 191l262-26"/>
-    <path stroke-width="3" d="M644 286l390 9m55-2 322-15m-249-27 307-30M944 343l279-6"/>
-  </g>
-  <g fill="#34494a">
-    <use href="#bird" transform="translate(1052 263) rotate(9) scale(.65)"/>
-    <use href="#bird" transform="translate(1006 287) rotate(-5) scale(.46)"/>
-    <use href="#bird" transform="translate(1072 326) rotate(-8) scale(.57)"/>
-    <use href="#bird" transform="translate(931 307) rotate(6) scale(.32)"/>
-    <use href="#bird" transform="translate(1108 247) rotate(8) scale(.44)"/>
-    <use href="#bird" transform="translate(1138 221) rotate(14) scale(.3)"/>
-  </g>
-  <g color="#98a694" opacity=".65">
-    <use href="#peakA" transform="translate(831 278) scale(.85 1.3)"/>
-    <use href="#peakA" transform="translate(964 374) scale(.54 .75)"/>
-    <use href="#peakA" transform="translate(1054 421) scale(.58 .98)"/>
-    <use href="#peakA" transform="translate(1150 368) scale(.95 1.3)"/>
-    <use href="#peakA" transform="translate(1270 200) scale(-1.1 1.1)"/>
-    <use href="#peakA" transform="translate(1424 273) scale(1.3 1.5)"/>
-  </g>
-  <path d="M0 253h1600v340H0z" fill="url(#veil)"/>
-  <g color="#618787">
-    <use href="#peakA" transform="translate(379 303) scale(1.8 1.4)"/>
-    <use href="#peakA" transform="translate(752 174) scale(1.3 1.55)"/>
-    <use href="#peakA" transform="translate(902 382) scale(-.52 1.2)"/>
-    <use href="#peakA" transform="translate(1007 461) scale(.63 .87)"/>
-    <use href="#peakA" transform="translate(1212 315) scale(.65 1.25)"/>
-    <use href="#peakA" transform="translate(1331 230) scale(1.25 1.35)"/>
-    <use href="#peakA" transform="translate(1485 110) scale(-1.3 1.45)"/>
-  </g>
-  <g filter="url(#mist)" fill="#f4eacf" opacity=".56">
-    <path d="M350 349Q751 332 838 376T1171 387Q985 453 814 410Z"/>
-    <path d="M881 523Q1108 462 1239 458T1600 318V424Q1228 484 881 523Z"/>
-  </g>
-  <path d="M0 393h1600v284H0z" fill="url(#veil)" opacity=".86"/>
-  <g color="#284e53">
-    <use href="#peakA" transform="translate(82 174) scale(2.3 1.7)"/>
-    <use href="#peakA" transform="translate(589 337) scale(1.5 1.45)"/>
-    <use href="#peakA" transform="translate(755 467) scale(-.93 .91)"/>
-    <use href="#peakA" transform="translate(1558 248) scale(1.74 1.29)"/>
-    <use href="#peakA" transform="translate(1334 392) scale(-1.22 .98)"/>
-    <use href="#pine" transform="translate(642 362) scale(.4)"/>
-    <use href="#pine" transform="translate(748 477) scale(.27)"/>
-    <use href="#pine" transform="translate(716 497) scale(.39)"/>
-  </g>
-  <g>
-    <path fill="url(#peak)" filter="url(#brush)" d="M680 780l43-146 52-23 18-57 20-9 5-23 36-12 46 8 10 36-16 24 23 35 12 43 42 79 28 45z"/>
-    <path d="M854 518l29 29-22 27 12 24-34 51-11 48 4-78-29-37 36 20-12-43Z" fill="#05272f" opacity=".4"/>
-    <path d="M887 518l8 30-28 37 16 1 10 46 4-35-11-24 17-17-7-35Z" fill="#f8cd91" opacity=".5"/>
-    <use href="#pagoda" transform="translate(854 516) scale(.83)"/>
-    <use href="#pagoda" transform="translate(803 546) scale(.42)"/>
-    <use href="#pine" transform="translate(906 550) scale(.39)" color="#234347"/>
-    <use href="#pine" transform="translate(826 544) scale(.5)" color="#17383a"/>
-    <use href="#pine" transform="translate(779 592) scale(.57)" color="#18363a"/>
-    <use href="#pine" transform="translate(918 638) scale(.62)" color="#2e5052"/>
-  </g>
-  <path d="M0 470h1600v385H0Z" fill="url(#veil)"/>
-  <path fill="#e2e3bf" opacity=".74" filter="url(#mist)" d="M531 536Q730 519 853 560T1178 559Q860 633 742 608T531 536M550 666Q912 749 1168 598Q886 787 550 666Z"/>
-  <g fill="url(#cliff)">
-    <path d="M0 439l99 22 97 171 63 9 88-37 76 47 90-34 72 37 69-10 102 68 64 16 37 43 113 34 75 13 148 152H0Z"/>
-    <path d="M1600 330l-66 81-24 84-76 63-73 10-58 24-90 5-43 13-27 14-36 8-14 15 59 11 36 32 14 54-3 54-34 27-38 32-73 62-30 41h576Z" filter="url(#brush)"/>
-  </g>
-  <path fill="#081f22" d="M1067 960l77-89 105-72-33-114 44 23 60 91-12-61-50-64 177-69 77-68 88-120v543Z"/>
-  <path fill="#cfb277" opacity=".56" d="M1092 648l21-20 57-15 31-18 55-1 67-9-82 19-58 5-46 19 7 9Zm62 14 54 19 10 50-18-34Z"/>
-  <g fill="none" stroke="#869880" opacity=".52" stroke-width="2">
-    <path d="M1170 650l62-24 41 13 93-39m-166 124 21 20 30 43m52-77 38 57 4 77M1468 622l39 14 52-19"/>
-    <path stroke-width="5" d="M1214 665l49 56 6 32m102-136-57 28 113-68"/>
-  </g>
-  <g color="#102e2f">
-    <use href="#pine" transform="translate(1401 575) scale(1.2)"/>
-    <use href="#pine" transform="translate(1514 501) scale(1.84)"/>
-    <use href="#pine" transform="translate(1441 538) scale(.93)"/>
-    <use href="#pine" transform="translate(786 751) scale(1.12)"/>
-    <use href="#pine" transform="translate(730 723) scale(1.2)"/>
-    <use href="#pine" transform="translate(700 669) scale(.68)"/>
-    <use href="#pine" transform="translate(398 677) scale(1.06)"/>
-    <use href="#pine" transform="translate(1315 590) scale(.67)"/>
-  </g>
-  <!-- Kiếm khách đứng trên vách núi. -->
-  <g transform="translate(1203 603) scale(1.18)" fill="#091f25">
-    <path d="M-18-40L-27 3l-7 5 18-2 3-18 7-10 9-8L14-13 18 0h17l-8-5-7-28-20-37Z"/>
-    <path d="M-20-95l23-5 18 17 18 27-19 3 4 14q20 23 51 20l-21 7 19 2q-24 12-52-7l-5 8L4-26l-9-7-29 15 10-24-17 1 12-31Z"/>
-    <path d="M-19-101l-2-18 14-11 19 11-4 14-8 10-11 5Z"/>
-    <path d="M-54-111q14-4 35-13l12-9 19 4 22 8 7 1-15 5-43 2Z"/>
-    <path d="M3-116q13 6 18 14t30 4q-18 11-28 6l-12-9 4 10-16-13Z"/>
-    <path d="M-37-60l100-30 2 3-97 34Z"/>
-    <path d="M-31-58l4 4-53 32-13 3Z"/>
-    <path d="M-20-97L-37-65l4 4 6-8 12-31Z" fill="#ffcd89"/>
-    <path d="M-17-97l19 5 6-8q17 15 36 8t37 0q-26-4-34 5t-34 1l8 7-12-2Z" fill="#ae3521"/>
-    <path d="M-8-100Q22-83 42-95t53 9Q72-98 49-89T-8-100Z" fill="#d76b3b"/>
-    <path d="M-19-90l9 26-8 29 4-20-9 2 9-8Z" fill="#35494b"/>
-  </g>
-  <g color="#092327">
-    <path d="M1617-30l-58 107-80 56-76 16-87-46-45 3 44-9 53 21 5-35 12 43 45 7 49-18 65-57 39-88ZM1602 85l-85 43-60 86-41 21-67-3 61-6 30-17 21-56 12-43Z" fill="currentColor"/>
-    <use href="#branch" transform="translate(1558 45) scale(4.3 4.5)"/>
-    <use href="#branch" transform="translate(1475 94) scale(3.4 4.8)"/>
-    <use href="#branch" transform="translate(1354 92) scale(2.2 3.5)"/>
-    <use href="#branch" transform="translate(1291 104) scale(2.7 1.9)"/>
-    <use href="#branch" transform="translate(1430 138) scale(2.9 2.6)"/>
-    <use href="#branch" transform="translate(1559 191) scale(4.2 4.6)"/>
-    <use href="#branch" transform="translate(1384 234) scale(2.2 2.6)"/>
-    <use href="#branch" transform="translate(1337 223) scale(1.6 1.4)"/>
-    <use href="#pine" transform="translate(130 633) scale(-2.9 3.3)"/>
-    <use href="#pine" transform="translate(1322 855) scale(-1.63 1.7)"/>
-  </g>
-  <g id="sparks" fill="#e0c178"></g>
+<body class="off">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-11h6m-3-3v6"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C1 8 5-4 12 8c7-12 11 0 0 0Z"/></symbol>
+<symbol id="go" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/><path d="m21 7-5 5 5 5" opacity=".44"/></symbol>
 </svg>
-<div class="shade"></div>
-<svg class="paper" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" filter="url(#texture)"/></svg>
-</div>
 <header class="mast">
-  <p><img src="nu-hiep.webp" width="50" height="50" alt="">Hồi Ức Võ Lâm</p>
-  <a id="community" href="https://zalo.me/g/mqmbynvbhj5g8q4balnq" target="_blank" rel="noopener noreferrer" aria-label="Cộng đồng Zalo · Mở nhóm trong thẻ mới">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.8"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-16a3.8 3.8 0 0 1 0 7.1M18 14.1c2.6.7 4 2.4 4 5V20"/></svg>
-    <span>Cộng đồng<span class="zalo"> Zalo</span></span>
-    <svg class="icon go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg>
-  </a>
+ <div class="bar">
+  <a class="brand" href="./"><img src="nu-hiep.webp" width="49" height="49" alt="">Hồi Ức Võ Lâm</a>
+  <nav class="topnav" aria-label="Điều hướng">
+   <a href="./" class="current" aria-current="page">Trang chủ</a>
+   <a class="reward" data-path="/doi-ma/" aria-disabled="true">Nhận quà</a>
+   <a class="events" data-path="/doi-ma/#su-kien" aria-disabled="true">Sự kiện</a>
+   <a id="community" href="https://zalo.me/g/mqmbynvbhj5g8q4balnq" target="_blank" rel="noopener noreferrer" aria-label="Cộng đồng Zalo · Mở nhóm trong thẻ mới">Cộng đồng <svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
+  </nav>
+  <a class="join" data-path="/dang-ky/" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Đăng ký</a>
+ </div>
 </header>
 <main>
-  <div class="entry">
-    <h1><img src="logo-800.webp" width="800" height="620" alt="Hồi Ức Võ Lâm" fetchpriority="high"></h1>
-    <a id="play" aria-disabled="true">
-      <svg viewBox="0 0 345 75" class="plaque" aria-hidden="true">
-        <defs>
-          <linearGradient id="metal" x2="0" y2="1">
-            <stop stop-color="#ffeda8"/><stop offset=".36" stop-color="#ffde8f"/><stop offset=".87" stop-color="#de9e4a"/><stop offset="1" stop-color="#b5762c"/>
-          </linearGradient>
-          <path id="frame" d="M32 3H313Q315 17 327 17L342 37 327 57Q315 57 313 71H32Q30 57 18 57L3 37 18 17Q30 17 32 3Z"/>
-          <g id="inlay">
-            <path d="M19 37l10-10v20Z M37 24l5 13-5 13-5-13Zm7 13 9-2 6 2-6 2Z"/>
-          </g>
-        </defs>
-        <use href="#frame" fill="#2a2516" stroke="#ffdf8b" stroke-width="1.5"/>
-        <use href="#frame" transform="translate(5.2 4) scale(.97 .89)" fill="url(#metal)" stroke="#ffe69e" stroke-width="1.6"/>
-        <use href="#frame" transform="translate(9 7) scale(.948 .81)" fill="none" stroke="#9d6129"/>
-        <g fill="#784318"><use href="#inlay"/><use href="#inlay" transform="translate(345) scale(-1 1)"/></g>
-      </svg>
-      <span id="label">Chưa mở máy chủ</span>
-    </a>
-    <nav class="links" aria-label="Tài khoản và quà tặng">
-      <a id="register" aria-disabled="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-13v6m-3-3h6"/></svg>Đăng ký</a>
-      <i aria-hidden="true"></i>
-      <a id="gift" aria-disabled="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C1 8 5-4 12 8c7-12 11 0 0 0Z"/></svg>Nhận quà</a>
-    </nav>
-  </div>
+ <div class="landscape" aria-hidden="true"><img class="sky" alt="" fetchpriority="high"><div class="shade"></div><img class="mist" alt=""><div class="sparks"></div></div>
+ <div class="stage">
+ <div class="intro">
+  <h1><img src="logo-800.webp" fetchpriority="high" alt="Hồi Ức Võ Lâm"></h1>
+  <p class="sigil"><i aria-hidden="true"></i>Tái ngộ giang hồ<i aria-hidden="true"></i></p>
+  <a id="play" data-path="/" class="cta" aria-disabled="true">
+   <svg viewBox="0 0 380 92" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+     <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1bc"/><stop offset=".26" stop-color="#ecbf68"/><stop offset=".62" stop-color="#ad6b31"/><stop offset=".9" stop-color="#ebba6e"/><stop offset="1" stop-color="#85502a"/></linearGradient>
+     <linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7f1c13"/><stop offset=".15" stop-color="#b73820"/><stop offset=".5" stop-color="#a82b16"/><stop offset=".9" stop-color="#69100c"/><stop offset="1" stop-color="#490a08"/></linearGradient>
+     <radialGradient id="red"><stop stop-color="#e85d2c" stop-opacity=".53"/><stop offset="1" stop-color="#bc3218" stop-opacity="0"/></radialGradient>
+     <g id="wing" fill="none" stroke="url(#edge)" stroke-width="1.45"><path d="M71 18H44l-8 15-12 13 12 13 8 15h27M54 21 39 37l7 8 10-10-4-5-5 5 3 3m4 33L39 55l7-8 10 10-4 5-5-5 3-3M27 32l-7 9-13 5 13 5 7 9"/><path d="M57 46 66 39 76 46 66 53Z" fill="#ffdf88" stroke="#873318"/><path d="m68 46 25 0"/></g>
+    </defs>
+    <path fill="#481912" stroke="url(#edge)" stroke-width="2.5" d="m8 46 16-12 14-23h133l19-7 19 7h133l14 23 16 12-16 12-14 23H209l-19 7-19-7H38L24 58Z"/>
+    <path fill="url(#lac)" stroke="url(#edge)" stroke-width="2" d="M21 46 41 15H339L359 46 339 77H41Z"/>
+    <path fill="url(#red)" stroke="#ffcf75" stroke-width=".7" d="M29 46 45 19H335L351 46 335 73H45Z"/>
+    <use href="#wing"/><use href="#wing" transform="translate(380) scale(-1 1)"/>
+    <path fill="url(#edge)" d="m166 14 24-8 24 8-24-4zm0 64 24 8 24-8-24 4z"/>
+   </svg>
+   <span id="label">Tạm đóng máy chủ</span>
+  </a>
+  <nav class="sub" aria-label="Tài khoản và quà tặng">
+   <a id="register" data-path="/dang-ky/" aria-disabled="true"><svg class="icon"><use href="#user"/></svg>Tạo tài khoản</a>
+   <i aria-hidden="true"></i>
+   <a id="gift" data-path="/doi-ma/" aria-disabled="true"><svg class="icon"><use href="#box"/></svg>Nhập mã quà</a>
+  </nav>
+ </div>
+ <div class="art" data-school="gumu" aria-hidden="true">
+   <div class="frame">
+    <div class="aura"><svg viewBox="0 0 600 600" fill="none" stroke="currentColor">
+     <circle cx="300" cy="300" r="277" opacity=".65"/><circle cx="300" cy="300" r="269" stroke-width="2.5" opacity=".55"/>
+     <circle cx="300" cy="300" r="261" stroke-dasharray="1 5" stroke-width="6" opacity=".55"/>
+     <circle cx="300" cy="300" r="228" opacity=".7"/><circle cx="300" cy="300" r="224" opacity=".52"/>
+     <g id="sigils"></g>
+    </svg></div>
+    <img class="portrait" fetchpriority="high" alt="">
+   </div>
+   <img class="caption" alt="">
+ </div>
+ <div class="class-pick" role="group" aria-label="Xem hình nhân vật theo môn phái">
+  <button type="button" class="step" aria-label="Môn phái trước"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button>
+  <div class="tabs"></div>
+  <button type="button" class="step" aria-label="Môn phái tiếp theo"><svg class="icon" style="transform:scaleX(-1)" aria-hidden="true"><use href="#left"/></svg></button>
+ </div>
+ </div>
 </main>
 <footer>
-  <p>
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-    Bản demo chỉ hoạt động khi máy chủ được bật.
-  </p>
-  <a id="admin" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.8 11 2.2 2.2 4.2-4.5"/></svg>Quản trị</a>
+ <div class="legal"><b>18+</b>Chơi quá 180 phút mỗi ngày sẽ ảnh hưởng xấu đến sức khỏe.</div>
+ <div class="tools">
+  <button id="help" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></svg>Hướng dẫn</button>
+  <a id="admin" data-path="/admin/" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 6 9 11 9-5 9-11V6ZM9 12l2 2 5-5"/></svg>Quản trị</a>
+ </div>
 </footer>
-<script src="dia-chi.js?v=915a54b03b07"></script>
+<dialog id="guide" aria-labelledby="help-title">
+ <button class="close" type="button" aria-label="Đóng">×</button>
+ <h2 id="help-title">Bước đầu hành tẩu</h2>
+ <p><b>1. Tạo tài khoản</b><br>Chọn Đăng ký. Dùng tên tài khoản không dấu và đặt mật khẩu riêng cho game.</p>
+ <p><b>2. Gia nhập môn phái</b><br>Chọn Vào game, đăng nhập và vào máy chủ. Bạn sẽ chọn môn phái và tên nhân vật khi tạo nhân vật trong game.</p>
+ <p><b>3. Nhận quà</b><br>Sau lần vào game đầu tiên, mở <a data-path="/doi-ma/">Nhập mã quà</a>, đăng nhập và chọn đúng nhân vật. Mở <a data-path="/doi-ma/#su-kien">Sự kiện</a> để xem các đợt đổi thưởng.</p>
+ <p>Khi chơi trên điện thoại, hãy xoay ngang màn hình.</p>
+</dialog>
+
 <script>
-'use strict';
 (() => {
-  const address=window.HUVL_URL;
-  if(typeof address==='string'&&address){
-    try{
-      const url=new URL(address);
-      if(url.protocol==='https:'&&url.origin===address){
-        for(const [id,path] of Object.entries({play:'/',register:'/dang-ky/',gift:'/doi-ma/',admin:'/admin/'})){
-          const link=document.getElementById(id);
-          link.href=url.origin+path;
-          link.removeAttribute('aria-disabled');
-        }
-        document.getElementById('label').textContent='Vào game';
-      }
-    }catch{ /* Máy chủ chưa được cấu hình. */ }
+ const $=sel=>document.querySelector(sel);
+ const guide=$('#guide');
+ $('#help').onclick=()=>guide.showModal();
+ $('.close').onclick=()=>guide.close();
+ guide.addEventListener('click',e=>{if(e.target===guide && !guide.matches(':hover')) guide.close()});
+ const address=window.HUVL_URL;
+ try{
+  const url=new URL(address);
+  if(url.origin!==address||url.protocol!=='https:')return;
+ }catch{return}
+ const root=address+'/cdn/v/7c1bebf98598/img/brand/';
+ const schools=[['gumu','Cổ Mộ'],['quanzhen','Toàn Chân'],['shaolin','Thiếu Lâm'],['taohua','Đào Hoa']];
+ const tabs=$('.tabs'), art=$('.art'), avatar=$('.portrait'), caption=$('.caption');
+ function service(ready) {
+  document.body.classList.toggle('off',!ready);
+  document.querySelectorAll('[data-path]').forEach(a=>{
+    if(ready){a.href=address+a.dataset.path;a.removeAttribute('aria-disabled')}
+    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+  });
+  $('#label').textContent=ready?'Vào game':'Máy chủ tạm nghỉ';
+ }
+ service(true);
+ const sky=$('.sky');
+ sky.onerror=()=>{sky.hidden=true;service(false)};
+ sky.src=root+'dn-bg-dt.webp';
+ $('.mist').src=root+'web-cloud.webp';
+ let selected=0;
+ function select(n,focus=false){
+  selected=(n+schools.length)%schools.length;
+  const [key,name]=schools[selected];
+  for(const [i,b] of [...tabs.children].entries())b.setAttribute('aria-pressed',i===selected);
+  if(focus)tabs.children[selected].focus();
+  art.dataset.school=key;
+  avatar.src=root+'web-hero-'+key+(matchMedia('(max-width: 760px)').matches?'-m':'')+'.avif';
+  caption.src=root+'web-title-'+key+'.avif';
+  caption.alt=name;
+ }
+ schools.forEach(([key,name],i)=>{
+  const btn=document.createElement('button'), img=new Image();
+  btn.className='school';btn.type='button';btn.title=name;btn.setAttribute('aria-label',name);
+  img.alt=''; img.src=root+'web-hero-'+key+'-m.avif';
+  btn.appendChild(document.createElement('span')).append(img);
+  btn.onclick=()=>select(i);
+  tabs.append(btn);
+ });
+ select(0);
+ $('.class-pick').addEventListener('keydown',e=>{
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();select(selected+(e.key==='ArrowLeft'?-1:1),true)
+   }
+ });
+ document.querySelectorAll('.step').forEach((b,i)=>b.onclick=()=>select(selected+(i?1:-1)));
+ const sigils=$('#sigils');
+ for(let i=0;i<8;i++){
+  const g=document.createElementNS(sigils.namespaceURI,'g');
+  g.setAttribute('transform','rotate('+(i*45)+' 300 300)');
+  for(let j=0;j<3;j++){
+   const p=document.createElementNS(sigils.namespaceURI,'path');
+   p.setAttribute('d','M282 '+(49+7*j)+(i&(1<<j)?'h15m6 0h15':'h36'));
+   p.setAttribute('stroke-width','3.3');g.append(p);
   }
-  const sparks=document.getElementById('sparks');
-  let seed=399;
-  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-  for(let i=0;i<88;i++){
-    const dot=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
-    const x=rand()*1600,y=rand()*950;
-    dot.setAttribute('cx',x);
-    dot.setAttribute('cy',y);
-    dot.setAttribute('rx',.7+rand()*2.9);
-    dot.setAttribute('ry',.7+rand());
-    dot.setAttribute('opacity',.36+rand()*.56);
-    dot.setAttribute('transform','rotate(-32 '+x+' '+y+')');
-    sparks.append(dot);
-  }
+  sigils.append(g);
+ }
+ for(let i=1;i<=54;i++){
+  const x=document.createElement('i');
+  x.style.cssText='width:'+((i%3)+1)+'px;aspect-ratio:1;left:'+(i*43.29%100)+'%;bottom:'+(i*i*13.1%54)+'%;opacity:'+(.1+i*.71%0.63);
+  $('.sparks').append(x);
+ }
 })();
 </script>
 </body>
